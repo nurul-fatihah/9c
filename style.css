@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+body.ar {
+  overflow: hidden;
+}
+
+#panel {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  width: min(360px, calc(100vw - 20px));
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #172033;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.2);
+}
+
+#panel h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.connection label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 9px;
+  margin: 3px 0 8px;
+  border: 1px solid #9CA3AF;
+  border-radius: 5px;
+}
+
+button {
+  padding: 9px 12px;
+  margin: 3px 3px 3px 0;
+  border: 0;
+  border-radius: 5px;
+  background: #1D4ED8;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1E40AF;
+}
+
+#status, #reading {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+#status {
+  font-weight: bold;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: #4B5563;
+  font-size: 12px;
+}
+
+/* Publisher page styling */
+main {
+  max-width: 520px;
+  margin: 28px auto;
+  padding: 22px;
+}
+
+main h1 {
+  color: #1E3A8A;
+}
+
+main label {
+  display: block;
+  margin: 22px 0;
+  font-weight: bold;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#send {
+  margin-top: 10px;
+}
+
+#send:disabled {
+  background: #9CA3AF;
+  cursor: not-allowed;
+}
+
+#payload {
+  padding: 12px;
+  min-height: 40px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #F3F4F6;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 10px auto;
+    padding: 16px;
+  }
+
+  #panel {
+    padding: 10px;
+  }
+}

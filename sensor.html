@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart IoT Virtual Sensor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
+</head>
+
+<body>
+  <main>
+    <h1>Smart IoT Virtual Sensor</h1>
+    <p>Adjust the temperature and voltage, then publish the sensor data.</p>
+
+    <div class="connection">
+      <label for="group">Group Code</label>
+      <input id="group"
+             placeholder="e.g. g09-k7m42x"
+             maxlength="40"
+             autocomplete="off">
+      <button id="connect">Connect MQTT</button>
+    </div>
+
+    <label for="temp">
+      Temperature: <output id="tOut">28</output> °C
+      <input id="temp" type="range" min="20" max="60" value="28">
+    </label>
+
+    <label for="volt">
+      Voltage: <output id="vOut">5.0</output> V
+      <input id="volt" type="range" min="0" max="12" step="0.1" value="5">
+    </label>
+
+    <button id="send" disabled>Publish sensor data</button>
+    <p id="status">Not connected</p>
+    <pre id="payload">No data published yet.</pre>
+  </main>
+
+  <script src="sensor.js"></script>
+</body>
+</html>

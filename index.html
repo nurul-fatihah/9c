@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart IoT Temperature Monitor - WebAR</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
+</head>
+
+<body class="ar">
+  <div id="panel">
+    <h2>Smart IoT Temperature Monitor</h2>
+
+    <div class="connection">
+      <label for="group">Group Code</label>
+      <input id="group" placeholder="e.g. g09-k7m42x"
+             maxlength="40" autocomplete="off">
+      <button id="connect">Connect MQTT</button>
+    </div>
+
+    <p id="status">Not connected</p>
+    <p id="reading">Waiting for sensor data</p>
+    <button id="demo">Local test (no MQTT)</button>
+    <p class="hint">Point the camera at the HIRO marker to view the 3D model.</p>
+  </div>
+
+  <a-scene embedded
+           vr-mode-ui="enabled: false"
+           arjs="sourceType: webcam; debugUIEnabled: false;">
+    <a-marker preset="hiro">
+
+      <!-- Main body of the 3D temperature monitor -->
+      <a-box id="device"
+             position="0 0.48 0"
+             width="1.25" height="0.85" depth="0.45"
+             color="#263B50">
+      </a-box>
+
+      <!-- Front screen -->
+      <a-box position="0 0.50 0.235"
+             width="0.92" height="0.48" depth="0.025"
+             color="#101820">
+      </a-box>
+
+      <!-- Screen text: updated by app.js -->
+      <a-text id="label"
+              value="28 C | 5.0 V | NORMAL"
+              align="center"
+              color="#00FF88"
+              width="2.2"
+              position="0 0.53 0.255">
+      </a-text>
+
+      <!-- Status indicator -->
+      <a-sphere id="indicator"
+                position="0.48 0.98 0"
+                radius="0.09"
+                color="#16a34a">
+      </a-sphere>
+
+      <!-- Sensor antenna -->
+      <a-cylinder position="0 1.08 -0.12"
+                  radius="0.025" height="0.35"
+                  color="#9CA3AF">
+      </a-cylinder>
+      <a-sphere position="0 1.27 -0.12"
+                radius="0.055"
+                color="#38BDF8">
+      </a-sphere>
+
+      <!-- Base -->
+      <a-box position="0 0.055 0"
+             width="1.4" height="0.08" depth="0.58"
+             color="#64748B">
+      </a-box>
+
+    </a-marker>
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script src="app.js"></script>
+</body>
+</html>
